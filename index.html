@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datascraper — Outofcontext*</title>
+<meta name="description" content="Datascraper, a modular digital archiver by Outofcontext*, 2026. Data given form: a tower of senses around a single aluminium brain.">
+<meta property="og:title" content="Datascraper — Outofcontext*">
+<meta property="og:description" content="A modular digital archiver by Outofcontext*, 2026.">
+<meta property="og:image" content="assets/towers.jpg">
+<link rel="icon" href="assets/ooc_dark.png">
+<style>
+/* ---------- base: phone first ---------- */
+:root{--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--pad:18px;--text:17px;--indent:44px;--bar:40px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar)}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:var(--text);line-height:1.12;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+figure{margin:0}
+.ind{text-indent:var(--indent)}
+.tab{display:inline-block;width:calc(var(--indent)/2)}
+.list p{padding-left:var(--indent)}
+.list p.h{margin-top:1em;font-weight:700}
+.list p.lead{padding-left:0}
+.gray{filter:grayscale(1) contrast(1.05)}
+.cap{font-size:11px;line-height:1.25;margin-top:5px}
+
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 var(--pad);background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:13px}
+.bar b{font-size:13px;margin-right:auto}
+.bar nav{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{text-decoration:none;white-space:nowrap;color:var(--mute)}
+.bar nav a:hover,.bar nav a.on{color:var(--ink)}
+@media (max-width:520px){.bar b{display:none}}
+
+section{position:relative;padding:28px var(--pad) 56px}
+.num{position:absolute;right:4px;top:30px;font-size:12px;writing-mode:vertical-rl}
+h1{margin:0 0 .45em;font-size:clamp(52px,15vw,96px);line-height:.88;font-weight:700;letter-spacing:-.04em}
+.vis{margin-top:28px}
+
+/* concept */
+#concept .q{margin-top:1em;font-style:italic}
+#concept .vis img{width:78%}
+
+/* senses */
+.senses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.senses figcaption{font-weight:700;margin-top:6px;font-size:14px}
+.senses figcaption i{font-weight:400}
+
+/* tech */
+.techimgs{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;align-items:end}
+.techimgs .a{grid-column:1/6}.techimgs .b{grid-column:7/13;align-self:center}.techimgs .c{grid-column:1/13}
+.techimgs .b img{aspect-ratio:1;object-fit:cover;width:100%}
+.techimgs .c img{aspect-ratio:3/4;object-fit:cover;width:100%}
+
+/* sound */
+.player{position:relative;background:#000;cursor:pointer}
+.player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.snd{position:absolute;right:10px;bottom:10px;appearance:none;border:1px solid #fff;background:#000;color:#fff;font:13px Arial,sans-serif;padding:7px 12px;cursor:pointer}
+.snd[aria-pressed="true"]{background:#fff;color:#000}
+.under{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:7px;font-size:12px}
+.under a{font-size:13px}
+
+/* app */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.shots .tall img{object-fit:cover;object-position:top}
+
+/* images */
+.gal{display:grid;grid-template-columns:1fr;gap:8px;padding:0 var(--pad) 48px}
+.gal figure{background:#111}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .white{background:#fff}.gal .black{background:#090909}
+.gal .white img,.gal .black img{object-fit:contain;padding:4%}
+
+footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:32px var(--pad) 24px;font-size:12px}
+footer img{width:56px;height:auto}
+.logo{display:none}
+
+/* ---------- tablet portrait ---------- */
+@media (min-width:700px){
+  :root{--pad:32px;--text:19px;--indent:96px}
+  .senses{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .senses figure:nth-child(2){margin-top:4%}.senses figure:nth-child(3){margin-top:8%}.senses figure:nth-child(4){margin-top:12%}.senses figure:nth-child(5){margin-top:16%}
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal figure{aspect-ratio:794/1123}
+}
+
+/* ---------- laptop / desktop: horizontal spreads ---------- */
+@media (min-width:1024px) and (min-aspect-ratio:1/1){
+  :root{--pad:clamp(32px,3vw,64px);--text:min(clamp(16px,.95vw + 5.5px,25px),calc(1.1vh + 9px));--indent:clamp(64px,6.4vw,128px);--bar:44px}
+  .bar{font-size:13px}
+  section{min-height:calc(100svh - var(--bar));padding:clamp(28px,3.2vw,56px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4vw,80px);align-items:start;max-width:2000px;margin:0 auto;border-top:1px solid transparent}
+  .num{right:calc(var(--pad)*.35);top:50%;font-size:13px}
+  .vis{margin-top:0;height:100%}
+  .logo{display:block;position:fixed;right:calc(var(--pad)*.35);bottom:18px;width:44px;z-index:15;mix-blend-mode:difference}
+
+  /* 01 concept: title across, text left, towers right at full height */
+  #concept{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto 1fr}
+  #concept h1{grid-column:1/-1;font-size:clamp(90px,10.5vw,220px);margin:0 0 .25em}
+  #concept .txt{align-self:end;max-width:46em}
+  #concept .vis{display:flex;justify-content:flex-end;align-items:flex-end}
+  #concept .vis img{width:auto;max-width:100%;max-height:calc(100svh - var(--bar) - 11vw - 80px);object-fit:cover}
+
+  /* 02 senses: text left, five floors in a rising line on the right */
+  #senses{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}
+  #senses .vis{display:flex;align-items:center}
+  .senses{width:100%;gap:clamp(10px,1.6vw,28px)}
+  .senses figcaption{font-size:var(--text)}
+
+  /* 03 tech: list left, drawings and brain on the right */
+  #tech{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .techimgs{height:calc(100svh - var(--bar) - 2*clamp(28px,3.2vw,56px));grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,2fr) minmax(0,3fr);gap:clamp(12px,1.4vw,24px);align-items:stretch}
+  .techimgs figure{min-height:0}
+  .techimgs .a{grid-column:1/7;grid-row:1/3}
+  .techimgs .a img{width:100%;height:100%;object-fit:contain;object-position:left bottom}
+  .techimgs .b{grid-column:8/11;grid-row:1;align-self:start}
+  .techimgs .b img{width:100%;height:auto;max-height:100%}
+  .techimgs .c{grid-column:7/13;grid-row:2;align-self:end;height:100%}
+  .techimgs .c img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+
+  /* 04 sound: short text left, the film large on the right */
+  #sound{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:center}
+  #sound .txt{align-self:start}
+
+  /* 05 app: list left, screenshots right */
+  #app{align-items:start}
+  .shots{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,1.4fr);grid-auto-rows:auto;gap:clamp(10px,1.2vw,20px);align-content:start}
+  .shots .tall{grid-column:1;grid-row:1/4;display:flex;flex-direction:column}
+  .shots .tall img{aspect-ratio:auto;flex:1;min-height:0;height:100%}
+
+  /* images: one horizontal band, scroll sideways */
+  .gal{display:flex;gap:clamp(8px,.8vw,14px);overflow-x:auto;scroll-snap-type:x proximity;padding:clamp(28px,3vw,56px) var(--pad);height:calc(100svh - var(--bar));max-width:none;scrollbar-width:thin}
+  .gal figure{flex:0 0 auto;height:100%;aspect-ratio:794/1123;scroll-snap-align:start}
+  .gal .wide{aspect-ratio:1/1}
+  footer{max-width:2000px;margin:0 auto}
+}
+@media (min-width:1024px) and (min-aspect-ratio:1/1) and (max-height:700px){
+  section{min-height:auto}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>Datascraper</b>
+  <nav>
+    <a href="#concept">Concept</a><a href="#senses">Senses</a><a href="#tech">Tech</a><a href="#sound">Sound</a><a href="#app">App</a><a href="#images">Images</a>
+  </nav>
+</header>
+<img class="logo" src="assets/ooc_white.png" alt="">
+
+<section id="concept">
+  <span class="num">01</span>
+  <h1>Datascraper</h1>
+  <div class="txt">
+    <p>A modular digital archiver by Outofcontext*, 2026. What physical form could data take within the spaces where we live and work?</p>
+    <p class="ind">Every day we produce and accumulate ever-growing amounts of data. Yet data remains abstract and invisible, hidden behind screens and distant infrastructures. Datascraper imagines the reverse process: giving form and physical presence to what is digital.</p>
+    <p class="ind">It stands as a working home archive where digital accumulation becomes an architectural phenomenon: growing through modules and communicating by senses.</p>
+    <p class="ind">Technology against crafted, natural materials of its floors, the object questions its own function: maybe a furniture instead of a device. Data remains its only function; light, sound and the other senses become ways to perceive it.</p>
+    <p class="ind q">Are we ready to have data in our homes?<br>Which shape can data get?</p>
+  </div>
+  <figure class="vis"><img class="gray" src="assets/towers.jpg" alt="Datascraper towers on a concrete deck"></figure>
+</section>
+
+<section id="senses">
+  <span class="num">02</span>
+  <div class="txt">
+    <p><strong>The senses:</strong><br><span class="tab"></span>The data is the function. Every floor keeps the same function while the senses are the interface. Perception is the only parameter that changes.</p>
+    <p class="ind">Each sense finds its own material. Together they form a stratified building: wood, felt, resin, ceramic and stone above a single aluminium brain.</p>
+  </div>
+  <div class="vis">
+    <div class="senses">
+      <figure><img src="assets/sense_1.svg" alt="Walnut storage floor"><figcaption>1 <i>Store</i></figcaption></figure>
+      <figure><img src="assets/sense_2.svg" alt="Listening floor"><figcaption>2 <i>Listen</i></figcaption></figure>
+      <figure><img src="assets/sense_3.svg" alt="Light floor"><figcaption>3 <i>See</i></figcaption></figure>
+      <figure><img src="assets/sense_4.svg" alt="Mist chimney floor"><figcaption>4 <i>Smell</i></figcaption></figure>
+      <figure><img src="assets/sense_5.svg" alt="Touch floor"><figcaption>5 <i>Touch</i></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <span class="num">03</span>
+  <div class="txt list">
+    <p class="lead"><strong>Inside the tower:</strong><br><span class="tab"></span>a speculative object that works for real: built from standard, open components and designed to be taken apart, repaired and extended.</p>
+    <p class="h">01 Brain</p>
+    <p>Raspberry Pi 5 · Pico 2 · OpenMediaVault, open-source NAS</p>
+    <p>12 V DC input, 80 W power supply · brain approx. 4 W idle, 12 W peak, 20 dB(A) (estimate)</p>
+    <p>Whole tower approx. 16 W in use, 48 W max (4 A tower fuse)</p>
+    <p>Aluminium 5754 shell, 223 mm, passive cooling</p>
+    <p class="h">02 Floor</p>
+    <p>One 2.5" SATA SSD per floor, any brand, up to 8 TB · 32 TB with four floors</p>
+    <p>USB 3 (UASP) through the magnetic joint · 336 MB/s measured</p>
+    <p>Approx. 3 W idle, 7 W with lights at full · 2 A fuse per floor</p>
+    <p>Walnut shell, 189 mm · 64 addressable LEDs, warm white 2700–6500 K</p>
+    <p class="h">03 Other</p>
+    <p>Magnetic modularity: 5-pin contacts + magnetic USB-C, four magnets, no cables</p>
+    <p>Standalone: a single floor works as an external USB drive (under study)</p>
+    <p>Open app: files as a building, light and sound control (in development)</p>
+    <p>Safety and repair: fuses 7.5 / 4 / 2 A, lever connectors, standard components</p>
+    <p style="margin-top:1em">Footprint 120 × 120 mm · height 990 mm with four floors</p>
+  </div>
+  <div class="vis techimgs">
+    <figure class="a"><img src="assets/section.jpg" alt="Exploded section of the tower" loading="lazy"></figure>
+    <figure class="b"><img class="gray" src="assets/brain_render.jpg" alt="Render of the aluminium brain" loading="lazy"></figure>
+    <figure class="c"><img class="gray" src="assets/brain_workbench.jpg" alt="The brain, built, on the workbench" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="sound">
+  <span class="num">04</span>
+  <div class="txt">
+    <p><strong>Digression:</strong> What does data sound like?</p>
+    <p class="ind">And how to orchestrate data.</p>
+    <p class="ind">The score grows with the tower. In the app, the sound of data becomes a section of its own: listen to the archive live and shape the voice of each floor.</p>
+  </div>
+  <div class="vis">
+    <div class="player" id="player">
+      <video id="vid" src="assets/sound_of_data.mp4" poster="assets/sound_of_data_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulated activity of the archive in four states: quiet, day, delivery, storm, in dark and light mode"></video>
+      <button class="snd" id="snd" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="under"><span>Quiet → day → delivery → storm · dark / light · simulated activity, sub voice</span><a href="live.html">Try it live →</a></div>
+  </div>
+</section>
+
+<section id="app">
+  <span class="num">05</span>
+  <div class="txt list">
+    <p class="lead"><strong>The app:</strong><br><span class="tab"></span>your files as a building. A web app on the local network, for any browser (in development).</p>
+    <p class="h">01 Monitor</p>
+    <p>Elevation, plan and tree views: the archive drawn as the tower</p>
+    <p>Real-time temperature and capacity of every floor and of the brain</p>
+    <p>Disk health (S.M.A.R.T.) and alerts</p>
+    <p class="h">02 Files</p>
+    <p>Active file search, smart filters by type, project, size and date</p>
+    <p>Drop in, drop out: a new floor is detected and mounted on connection</p>
+    <p>Download from any device on the network</p>
+    <p>Auto organiser with reverse option (to be defined)</p>
+    <p class="h">03 Control</p>
+    <p>Administration and access control, users and roles</p>
+    <p>Access history and permissions on any single folder, floor or the whole building</p>
+    <p>LED control per floor: brightness, colour temperature, light that follows activity</p>
+    <p>Sound of data: voice and volume of each floor</p>
+  </div>
+  <div class="vis shots">
+    <figure class="tall"><img src="assets/app_admin.jpg" alt="App, admin page" loading="lazy"><div class="cap">Admin</div></figure>
+    <figure><img src="assets/app_elevation.jpg" alt="App, elevation view" loading="lazy"><div class="cap">Elevation</div></figure>
+    <figure><img src="assets/app_plan.jpg" alt="App, plan view" loading="lazy"><div class="cap">Plan</div></figure>
+    <figure><img src="assets/app_tree.jpg" alt="App, tree view" loading="lazy"><div class="cap">Tree</div></figure>
+    <figure><img src="assets/app_search.jpg" alt="App, search" loading="lazy"><div class="cap">Search</div></figure>
+    <figure><img src="assets/app_filters.jpg" alt="App, filters" loading="lazy"><div class="cap">Filters</div></figure>
+    <figure><img src="assets/app_floor.jpg" alt="App, floor detail" loading="lazy"><div class="cap">Floor detail</div></figure>
+  </div>
+</section>
+
+<div class="gal" id="images">
+  <figure><img src="assets/bronze_towers.jpg" alt="Bronze towers in evening light" loading="lazy"></figure>
+  <figure><img src="assets/front.jpg" alt="Datascraper tower, front view" loading="lazy"></figure>
+  <figure><img src="assets/studio.jpg" alt="Datascraper tower in a studio" loading="lazy"></figure>
+  <figure><img src="assets/bronze_module.jpg" alt="Bronze perforated module against the sky" loading="lazy"></figure>
+  <figure><img src="assets/interior.jpg" alt="Inside a storage floor, the lit LED blade" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="The aluminium brain of Datascraper on the workbench" loading="lazy"></figure>
+  <figure class="white"><img src="assets/section.jpg" alt="Exploded section of the Datascraper tower" loading="lazy"></figure>
+  <figure class="black"><img src="assets/wiring.jpg" alt="Datascraper wiring diagram" loading="lazy"></figure>
+</div>
+
+<footer>
+  <span>Datascraper · a modular digital archiver by Outofcontext*, 2026</span>
+  <img src="assets/ooc_dark.png" alt="Outofcontext*">
+</footer>
+
+<script>
+(()=>{
+  const v=document.getElementById('vid'), b=document.getElementById('snd'), p=document.getElementById('player');
+  const set=on=>{v.muted=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sound off':'Sound on';if(on)v.play().catch(()=>{});};
+  b.addEventListener('click',e=>{e.stopPropagation();set(v.muted);});
+  p.addEventListener('click',()=>set(v.muted));
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.15}).observe(v);
+    const links=[...document.querySelectorAll('.bar nav a')];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section,#images').forEach(s=>io.observe(s));
+  }
+  // on desktop the image band scrolls sideways with the mouse wheel too
+  const g=document.getElementById('images');
+  g.addEventListener('wheel',e=>{
+    if(g.scrollWidth<=g.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const atStart=g.scrollLeft<=0&&e.deltaY<0, atEnd=g.scrollLeft+g.clientWidth>=g.scrollWidth-1&&e.deltaY>0;
+    if(atStart||atEnd)return;
+    e.preventDefault(); g.scrollLeft+=e.deltaY;
+  },{passive:false});
+})();
+</script>
+</body>
+</html>
