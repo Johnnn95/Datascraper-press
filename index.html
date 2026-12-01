@@ -73,6 +73,13 @@ h1{margin:0 0 .45em;font-size:clamp(52px,15vw,96px);line-height:.88;font-weight:
 /* images */
 .full{margin:0;width:100%;height:100svh;background:#111}
 .full img{width:100%;height:100%;object-fit:cover}
+.full.nat{height:auto}
+.full.nat img{height:auto}
+.wire{background:#fff}
+.draw{margin:0;padding:32px var(--pad)}
+.draw img{width:100%;height:auto}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:32px var(--pad) 0}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .hero{margin:0;padding:24px var(--pad);}
 .hero img,.hero video{width:100%;height:auto}
 .gal{display:grid;grid-template-columns:1fr;gap:8px;padding:0 var(--pad) 48px}
@@ -143,6 +150,9 @@ footer img{width:56px;height:auto}
   .gal .wide{aspect-ratio:1/1}
   .hero{padding:clamp(28px,3vw,56px) var(--pad)}
   .hero img,.hero video{height:calc(100svh - var(--bar) - 2*clamp(28px,3vw,56px));width:auto;max-width:100%;max-height:none;margin:0 auto;object-fit:contain;background:none}
+  .draw{padding:clamp(28px,3vw,56px) var(--pad);min-height:calc(100svh - var(--bar));display:flex;align-items:center;justify-content:center}
+  .draw img{width:auto;max-width:100%;max-height:calc(100svh - var(--bar) - 2*clamp(28px,3vw,56px))}
+  .thumbs{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,16px);padding:clamp(28px,3vw,56px) var(--pad) 0;max-width:2000px;margin:0 auto}
   footer{max-width:2000px;margin:0 auto}
 }
 @media (min-width:1024px) and (min-aspect-ratio:1/1) and (max-height:700px){
@@ -211,7 +221,7 @@ footer img{width:56px;height:auto}
     <p style="margin-top:1em">Footprint 120 × 120 mm · height 990 mm with four floors</p>
   </div>
   <div class="vis techimgs">
-    <figure class="a"><img src="assets/section.jpg" alt="Exploded section of the tower" loading="lazy"></figure>
+    <figure class="a"><img src="assets/tower_drawing.png" alt="Isometric section of the tower" loading="lazy"></figure>
     <figure class="c"><img class="gray" src="assets/brain_workbench.jpg" alt="The brain, built, on the workbench" loading="lazy"></figure>
   </div>
   <figure class="band"><img class="gray" src="assets/brain_render_band.jpg" alt="Render of the aluminium brain, base with vents and feet" loading="lazy"></figure>
@@ -267,11 +277,20 @@ footer img{width:56px;height:auto}
 
 <figure class="hero" id="film"><img src="assets/front.jpg" alt="Datascraper tower, front view" loading="lazy"></figure>
 
-<div class="gal">
-  <figure><img src="assets/interior.jpg" alt="Inside a storage floor, the lit LED blade" loading="lazy"></figure>
-  <figure><img src="assets/brain_workbench.jpg" alt="The aluminium brain of Datascraper on the workbench" loading="lazy"></figure>
-  <figure class="white"><img src="assets/section.jpg" alt="Exploded section of the Datascraper tower" loading="lazy"></figure>
-  <figure class="black"><img src="assets/wiring.jpg" alt="Datascraper wiring diagram" loading="lazy"></figure>
+<figure class="full nat"><img src="assets/interior.jpg" alt="Inside a storage floor, the lit LED blade" loading="lazy"></figure>
+
+<figure class="draw" id="drawings"><img src="assets/drawing_brain_pair.png" alt="The brain: isometric section and closed" loading="lazy"></figure>
+<figure class="draw"><img src="assets/drawing_floor_pair.png" alt="A storage floor: isometric section and closed" loading="lazy"></figure>
+
+<figure class="full nat wire"><img src="assets/wiring_clean.png" alt="Wiring of the tower" loading="lazy"></figure>
+
+<div class="thumbs">
+  <figure><img src="assets/brain_workbench.jpg" alt="The brain on the workbench" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="assets/brain_workbench.jpg" alt="" loading="lazy"></figure>
 </div>
 
 <footer>
@@ -291,14 +310,6 @@ footer img{width:56px;height:auto}
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('section,#images').forEach(s=>io.observe(s));
   }
-  // on desktop the image band scrolls sideways with the mouse wheel too
-  const g=document.querySelector('.gal');
-  g.addEventListener('wheel',e=>{
-    if(g.scrollWidth<=g.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    const atStart=g.scrollLeft<=0&&e.deltaY<0, atEnd=g.scrollLeft+g.clientWidth>=g.scrollWidth-1&&e.deltaY>0;
-    if(atStart||atEnd)return;
-    e.preventDefault(); g.scrollLeft+=e.deltaY;
-  },{passive:false});
 })();
 </script>
 </body>
