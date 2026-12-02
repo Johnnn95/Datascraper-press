@@ -92,7 +92,8 @@ h1{margin:0 0 .45em;font-size:clamp(52px,15vw,96px);line-height:.88;font-weight:
 
 footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:32px var(--pad) 24px;font-size:12px}
 footer img{width:56px;height:auto}
-.logo{display:none}
+footer{padding-right:calc(84px + 2*var(--pad))}
+.logo{display:block;position:fixed;right:var(--pad);bottom:14px;width:84px;z-index:15;mix-blend-mode:difference;pointer-events:none}
 
 /* ---------- tablet portrait ---------- */
 @media (min-width:700px){
@@ -111,7 +112,8 @@ footer img{width:56px;height:auto}
   section{min-height:calc(100svh - var(--bar));padding:clamp(28px,3.2vw,56px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4vw,80px);align-items:start;max-width:2000px;margin:0 auto;border-top:1px solid transparent}
   .num{right:calc(var(--pad)*.35);top:50%;font-size:13px}
   .vis{margin-top:0;height:100%}
-  .logo{display:block;position:fixed;right:calc(var(--pad)*.35);bottom:18px;width:44px;z-index:15;mix-blend-mode:difference}
+  .logo{right:calc(var(--pad)*.5);bottom:20px;width:clamp(120px,9vw,190px)}
+  footer{padding-right:calc(clamp(120px,9vw,190px) + 2*var(--pad))}
 
   /* 01 concept: title across, text left, towers right at full height */
   #concept{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto 1fr}
@@ -272,8 +274,7 @@ footer img{width:56px;height:auto}
 <figure class="full nat"><img src="assets/interior_band.jpg" alt="Inside a storage floor: the LED blade, the wiring and the brain below" loading="lazy"></figure>
 
 <footer>
-  <span>Datascraper · a modular digital archiver by Outofcontext*, 2026</span>
-  <img src="assets/ooc_dark.png" alt="Outofcontext*">
+  <span>Datascraper · a modular digital archiver by Outofcontext*, 2027</span>
 </footer>
 
 <script>
