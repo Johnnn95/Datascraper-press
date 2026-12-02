@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/ooc_dark.png">
 <style>
 /* ---------- base: phone first ---------- */
-:root{--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--pad:18px;--text:17px;--indent:44px;--bar:40px}
+:root{--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--pad:18px;--text:17px;--indent:44px;--bar:0px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar)}
 body{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:var(--text);line-height:1.12;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
@@ -106,7 +106,7 @@ footer img{width:56px;height:auto}
 
 /* ---------- laptop / desktop: horizontal spreads ---------- */
 @media (min-width:1024px) and (min-aspect-ratio:1/1){
-  :root{--pad:clamp(32px,3vw,64px);--text:min(clamp(16px,.95vw + 5.5px,25px),calc(1.1vh + 9px));--indent:clamp(64px,6.4vw,128px);--bar:44px}
+  :root{--pad:clamp(32px,3vw,64px);--text:min(clamp(16px,.95vw + 5.5px,25px),calc(1.1vh + 9px));--indent:clamp(64px,6.4vw,128px);--bar:0px}
   .bar{font-size:13px}
   section{min-height:calc(100svh - var(--bar));padding:clamp(28px,3.2vw,56px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4vw,80px);align-items:start;max-width:2000px;margin:0 auto;border-top:1px solid transparent}
   .num{right:calc(var(--pad)*.35);top:50%;font-size:13px}
@@ -163,12 +163,6 @@ footer img{width:56px;height:auto}
 </style>
 </head>
 <body>
-<header class="bar">
-  <b>Datascraper</b>
-  <nav>
-    <a href="#concept">Concept</a><a href="#tech">Tech</a><a href="#senses">Senses</a><a href="#sound">Sound</a><a href="#app">App</a><a href="#images">Images</a>
-  </nav>
-</header>
 <img class="logo" src="assets/ooc_white.png" alt="">
 
 <section id="concept">
