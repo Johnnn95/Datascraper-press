@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Datascraper — the sound of data, live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,9 @@ header > *{pointer-events:auto}
 .seg button,.btn{appearance:none;border:0;background:var(--paper);padding:5px 10px;cursor:pointer;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .btn{border:1px solid var(--ink)}
 .seg button[aria-pressed="true"],.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+html,body{overscroll-behavior:none;touch-action:none}
+header button{touch-action:manipulation}
 .log{position:absolute;right:16px;bottom:12px;width:min(260px,44vw);font-family:var(--mono);font-size:9px;line-height:1.5;color:var(--ink2);z-index:4;pointer-events:none;text-align:right;text-transform:uppercase;letter-spacing:.03em}
 .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log b{color:var(--ink);font-weight:600}
@@ -330,6 +332,7 @@ let VOICE = 'sub', activity = 0;
 let drone = null;
 /* bordone sub armonico: fondamentale, quinta e ottava, pulito e senza eco */
 const SUB_ROOT = 55;   // La grave
+const SMALL_SPK = true; const HK = matchMedia('(pointer: coarse)').matches ? 1 : .6;
 function subStep(){ return rate <= .5 ? -5 : rate <= 1 ? 0 : rate <= 3 ? 5 : 7; }   // Quiete una quarta sotto, Consegna una quarta sopra, Tempesta una quinta sopra
 function droneOn(){
   if(drone || !AC) return;
@@ -337,6 +340,8 @@ function droneOn(){
   const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300; lp.Q.value = .7; lp.connect(out);
   const mk = (type, ratio, vol) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = SUB_ROOT*ratio; g.gain.value = vol; o.connect(g); g.connect(lp); o.start(); return {o, g, ratio}; };
   const voices = [mk('sine', 1, .55), mk('sine', 1.5, .18), mk('triangle', 2, .12), mk('sine', 3, .04)];
+  // phone and laptop speakers cannot play 55 Hz: add upper harmonics of the same chord so the drone is heard
+  if(SMALL_SPK){ voices.push(mk('sine', 4, .16*HK), mk('triangle', 6, .09*HK), mk('sine', 8, .05*HK)); lp.frequency.value = 1200; }
   drone = {out, lp, voices};
 }
 function droneTick(){
@@ -345,7 +350,7 @@ function droneTick(){
   const root = SUB_ROOT*Math.pow(2, subStep()/12);
   drone.out.gain.setTargetAtTime(on ? .2 + .12*a : 0, t, .8);
   // l'attività apre il timbro (più quinta e ottava), senza scatti
-  drone.lp.frequency.setTargetAtTime(220 + 520*a, t, 1.5);
+  drone.lp.frequency.setTargetAtTime((SMALL_SPK ? 1100 : 220) + 520*a, t, 1.5);
   drone.voices.forEach((v,i)=>{
     v.o.frequency.setTargetAtTime(root*v.ratio, t, 2.5);
     if(i===1) v.g.gain.setTargetAtTime(.14 + .14*a, t, 1.5);
@@ -592,6 +597,8 @@ function frame(now){ const dt = Math.min(.05, (now-(last||now))/1000); last = no
 function resize(){ dpr = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; build(); }
 addEventListener('resize', resize);
 cv.addEventListener('click', ()=>{ if(!moved) spawn(pick(['read','write','move'])); });
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{ if(e.target===cv) e.preventDefault(); },{passive:false});
 mark(); colors(); resize(); requestAnimationFrame(frame);
 })();
 </script>
