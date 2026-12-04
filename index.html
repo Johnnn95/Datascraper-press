@@ -158,6 +158,8 @@ footer{padding-right:calc(84px + 2*var(--pad))}
   .draw{padding:clamp(28px,3vw,56px) var(--pad);min-height:calc(100svh - var(--bar));display:flex;align-items:center;justify-content:center}
   .draw img{width:auto;max-width:100%;max-height:calc(100svh - var(--bar) - 2*clamp(28px,3vw,56px))}
   .thumbs{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,16px);padding:clamp(28px,3vw,56px) var(--pad) 0;max-width:2000px;margin:0 auto}
+  .views-d{display:block;min-height:0;max-width:1300px;margin:0 auto}
+  .views-d img{max-height:none;width:100%;height:auto}
   footer{max-width:2000px;margin:0 auto}
 }
 @media (min-width:1024px) and (min-aspect-ratio:1/1) and (max-height:700px){
@@ -205,6 +207,9 @@ footer{padding-right:calc(84px + 2*var(--pad))}
   </div>
 </section>
 <figure class="full nat"><img src="assets/r_brain.jpg" alt="The aluminium brain, base with vents and feet" loading="lazy"></figure>
+
+<figure class="draw views-d" id="views"><img src="assets/views_tower.png" alt="Dimensioned views of the whole tower: front, side, back and roof plan" loading="lazy"><figcaption class="cap">The tower · front, side, back, roof plan · mm</figcaption></figure>
+<figure class="draw views-d"><img src="assets/views_brain_floor.png" alt="Dimensioned views of the brain and of a storage floor" loading="lazy"><figcaption class="cap">The brain and a floor · front, side, back, plan · mm</figcaption></figure>
 
 <section id="senses">
   <span class="num">03</span>
